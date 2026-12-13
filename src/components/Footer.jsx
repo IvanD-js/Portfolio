@@ -4,7 +4,7 @@ import {
   FaEnvelope
 } from "react-icons/fa6";
 
-export default function Footer() {
+export default function Footer({ t }) {
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--bg)] px-6 py-10">
       <div className="container-custom flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
@@ -14,7 +14,7 @@ export default function Footer() {
           </h2>
 
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Backend Developer focused on Java, Spring Boot and full stack solutions.
+            {t.description}
           </p>
         </div>
 
@@ -42,7 +42,7 @@ export default function Footer() {
           <a
             href="mailto:ivandev25@gmail.com"
             className="transition hover:text-white"
-            aria-label="Email"
+            aria-label={t.email}
           >
             <FaEnvelope />
           </a>
