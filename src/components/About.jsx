@@ -1,44 +1,38 @@
-export default function About() {
+export default function About({ t }) {
   return (
     <section id="about" className="section-wrap">
       <div className="container-custom grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <span className="mb-3 inline-flex text-sm font-semibold uppercase tracking-[0.25em] text-[var(--accent)]">
-            About
+            {t.label}
           </span>
 
           <h2 className="section-title">
-            Backend-focused developer building practical software solutions.
+            {t.title}
           </h2>
         </div>
 
         <div className="card-shell p-8">
           <p className="section-subtitle mt-0">
-            I am a Computer Systems Engineering student specialized in Web
-            Development Technologies. My main focus is backend development with
-            Java and Spring Boot, but I also have experience collaborating on
-            frontend and full stack projects.
+            {t.intro}
           </p>
 
           <p className="section-subtitle">
-            I enjoy building applications that solve real problems, applying
-            clean structure, database design, REST APIs and user-centered
-            interfaces. My goal is to continue growing as a backend developer
-            and contribute to professional software projects.
+            {t.description}
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5">
-              <p className="text-sm text-[var(--muted)]">Education</p>
+              <p className="text-sm text-[var(--muted)]">{t.education}</p>
               <h3 className="mt-2 font-semibold text-white">
-                Computer Systems Engineering
+                {t.degree}
               </h3>
             </div>
 
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5">
-              <p className="text-sm text-[var(--muted)]">Specialization</p>
+              <p className="text-sm text-[var(--muted)]">{t.specialization}</p>
               <h3 className="mt-2 font-semibold text-white">
-                Web Development Technologies
+                {t.specializationValue}
               </h3>
             </div>
           </div>

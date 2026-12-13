@@ -1,21 +1,20 @@
 import skills from "../data/skills";
 
-export default function TechStack() {
+export default function TechStack({ t }) {
   return (
     <section className="section-wrap bg-[rgba(17,17,19,0.55)]">
       <div className="container-custom">
         <div className="mb-12">
           <span className="mb-3 inline-flex text-sm font-semibold uppercase tracking-[0.25em] text-[var(--accent)]">
-            Skills
+            {t.label}
           </span>
 
           <h2 className="section-title">
-            Tech Stack
+            {t.title}
           </h2>
 
           <p className="section-subtitle max-w-3xl">
-            Technologies and tools I use to build backend services, web
-            applications and full stack solutions.
+            {t.description}
           </p>
         </div>
 

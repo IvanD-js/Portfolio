@@ -1,13 +1,13 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 
-export default function Contact() {
+export default function Contact({ t }) {
   const form = useRef();
 
   const [status, setStatus] = useState({
     loading: false,
-    success: "",
-    error: ""
+    success: false,
+    error: false
   });
 
   const sendEmail = async (e) => {
@@ -15,8 +15,8 @@ export default function Contact() {
 
     setStatus({
       loading: true,
-      success: "",
-      error: ""
+      success: false,
+      error: false
     });
 
     try {
@@ -27,18 +27,18 @@ export default function Contact() {
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       );
 
-      e.target.reset();
+      form.current.reset();
 
       setStatus({
         loading: false,
-        success: "Message sent successfully. I will reply as soon as possible.",
-        error: ""
+        success: true,
+        error: false
       });
-    } catch (error) {
+    } catch {
       setStatus({
         loading: false,
-        success: "",
-        error: "Something went wrong. Please try again or contact me by email."
+        success: false,
+        error: true
       });
     }
   };
@@ -48,20 +48,19 @@ export default function Contact() {
       <div className="container-custom grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <span className="mb-3 inline-flex text-sm font-semibold uppercase tracking-[0.25em] text-[var(--accent)]">
-            Contact
+            {t.label}
           </span>
 
           <h2 className="section-title">
-            Let’s build something useful.
+            {t.title}
           </h2>
 
           <p className="section-subtitle">
-            Feel free to contact me for internships, junior opportunities,
-            collaboration or software development projects.
+            {t.description}
           </p>
 
           <div className="mt-8 card-shell p-6">
-            <p className="text-sm text-[var(--muted)]">Email</p>
+            <p className="text-sm text-[var(--muted)]">{t.email}</p>
 
             <a
               href="mailto:ivandev25@gmail.com"
@@ -75,43 +74,46 @@ export default function Contact() {
         <form ref={form} onSubmit={sendEmail} className="card-shell p-6 md:p-8">
           <div className="grid gap-5">
             <div>
-              <label className="mb-2 block text-sm text-[var(--muted)]">
-                Name
+              <label htmlFor="contact-name" className="mb-2 block text-sm text-[var(--muted)]">
+                {t.name}
               </label>
 
               <input
+                id="contact-name"
                 name="user_name"
                 type="text"
                 required
-                placeholder="Your name"
+                placeholder={t.namePlaceholder}
                 className="input-shell"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm text-[var(--muted)]">
-                Email
+              <label htmlFor="contact-email" className="mb-2 block text-sm text-[var(--muted)]">
+                {t.email}
               </label>
 
               <input
+                id="contact-email"
                 name="user_email"
                 type="email"
                 required
-                placeholder="your.email@example.com"
+                placeholder={t.emailPlaceholder}
                 className="input-shell"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm text-[var(--muted)]">
-                Message
+              <label htmlFor="contact-message" className="mb-2 block text-sm text-[var(--muted)]">
+                {t.message}
               </label>
 
               <textarea
+                id="contact-message"
                 name="message"
                 rows="6"
                 required
-                placeholder="Tell me about your project or opportunity..."
+                placeholder={t.messagePlaceholder}
                 className="input-shell resize-none"
               />
             </div>
@@ -121,18 +123,18 @@ export default function Contact() {
               disabled={status.loading}
               className="btn-primary w-fit disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {status.loading ? "Sending..." : "Send Message"}
+              {status.loading ? t.sending : t.send}
             </button>
 
             {status.success && (
-              <p className="rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-300">
-                {status.success}
+              <p role="status" className="rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-300">
+                {t.success}
               </p>
             )}
 
             {status.error && (
-              <p className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
-                {status.error}
+              <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+                {t.error}
               </p>
             )}
           </div>

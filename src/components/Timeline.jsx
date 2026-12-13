@@ -1,46 +1,19 @@
-const timeline = [
-  {
-    year: "2023",
-    title: "Started Computer Systems Engineering",
-    description:
-      "Began my academic path in software development, programming fundamentals and computer systems."
-  },
-  {
-    year: "2025",
-    title: "IT Internship",
-    description:
-      "Worked on technical support, preventive maintenance, network assistance and infrastructure tasks."
-  },
-  {
-    year: "2025",
-    title: "Full Stack Projects",
-    description:
-      "Built practical applications using Java, Spring Boot, React, Node.js and databases."
-  },
-  {
-    year: "2026",
-    title: "Open to Junior Opportunities",
-    description:
-      "Currently focused on backend development and looking for internships or junior roles."
-  }
-];
-
-export default function Timeline() {
+export default function Timeline({ t }) {
   return (
     <section className="section-wrap">
       <div className="container-custom">
         <div className="mb-12">
           <span className="mb-3 inline-flex text-sm font-semibold uppercase tracking-[0.25em] text-[var(--accent)]">
-            Journey
+            {t.label}
           </span>
 
           <h2 className="section-title">
-            My Developer Path
+            {t.title}
           </h2>
         </div>
 
         <div className="relative space-y-6">
-          {timeline.map((item, index) => (
+          {t.items.map((item, index) => (
             <article
               key={index}
               className="card-shell relative ml-5 p-6 before:absolute before:-left-[1.85rem] before:top-8 before:h-4 before:w-4 before:rounded-full before:bg-[var(--accent)]"
